@@ -1,10 +1,14 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { FilesModule } from './modules/files/files.module';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
+import { DatabaseModule } from './database/database.module.js';
+import { FilesModule } from './modules/files/files.module.js';
 
 @Module({
-  imports: [FilesModule],
+  imports: [
+    DatabaseModule,
+    FilesModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
